@@ -44,7 +44,7 @@ def round_floats(obj: Any, decimals: int = 2) -> Any:
 
 uvicorn.run(
     app,
-    host=config.listen_host,
-    port=config.listen_port,
+    host="0.0.0.0",
+    port=80,
     reload=False,
 )
