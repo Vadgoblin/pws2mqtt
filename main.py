@@ -4,12 +4,12 @@ import uvicorn
 from fastapi import FastAPI, Response, status
 from starlette.requests import Request
 
+from config import config
 from mqtt_client import MQTT_Client
-from mqtt_payload_format import MQTTPayloadFormat
 from weather_models import WeatherStationPayload
 
 app = FastAPI()
-mqtt_client = MQTT_Client("rpi5.local", 1883, MQTTPayloadFormat.JSON)
+mqtt_client = MQTT_Client(config.mqtt_host, config.mqtt_port, config.mqtt_payload_format)
 
 
 @app.get("/weatherstation/updateweatherstation.php")
@@ -44,7 +44,7 @@ def round_floats(obj: Any, decimals: int = 2) -> Any:
 
 uvicorn.run(
     app,
-    host="0.0.0.0",
-    port=8000,
+    host=config.listen_host,
+    port=config.listen_port,
     reload=False,
 )

@@ -7,14 +7,14 @@ from mqtt_payload_format import MQTTPayloadFormat
 
 
 class Config(BaseSettings):
-    listen_host: str | None = Field(default="0.0.0.0", min_length=1)
+    listen_host: str = Field(default="0.0.0.0", min_length=1)
     listen_port: Annotated[int, Field(ge=1, le=65535)] = 8000
 
-    mqtt_host: str
-    mqtt_port: Annotated[int, Field(ge=1, le=65535)]
+    mqtt_host: str = Field(min_length=1)
+    mqtt_port: Annotated[int, Field(ge=1, le=65535)] = 1883
     mqtt_payload_format: MQTTPayloadFormat = MQTTPayloadFormat.JSON
 
-    @field_validator("host", mode="before")
+    @field_validator("listen_host", mode="before")
     @classmethod
     def default_empty_host(cls, v: object) -> object:
         if v is None:
@@ -30,3 +30,6 @@ class Config(BaseSettings):
         if isinstance(v, str):
             return v.strip().lower()
         return v
+
+
+config = Config()  # type: ignore[call-arg]
