@@ -9,14 +9,14 @@ from mqtt_payload_format import MQTTPayloadFormat
 
 
 class MQTT_Client:
-    def __init__(self):
-        self._payload_format = MQTTPayloadFormat.INDIVIDUAL_FLAT
+    def __init__(self, host:str, port: int, payload_format: MQTTPayloadFormat, keepalive:int = 10):
+        self._payload_format = payload_format
 
         self._mqtt_client = mqtt.Client(CallbackAPIVersion.VERSION2)
         self._mqtt_client.on_connect = self._connect_callback
         self._mqtt_client.on_disconnect = self._disconnect_callback
         self._mqtt_client.reconnect_delay_set(min_delay=1, max_delay=10)
-        self._mqtt_client.connect_async("rpi5.local", 1883, 10)
+        self._mqtt_client.connect_async(host, port, keepalive)
         self._mqtt_client.loop_start()
 
     @staticmethod

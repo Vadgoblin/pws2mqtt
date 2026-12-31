@@ -5,10 +5,11 @@ from fastapi import FastAPI, Response, status
 from starlette.requests import Request
 
 from mqtt_client import MQTT_Client
+from mqtt_payload_format import MQTTPayloadFormat
 from weather_models import WeatherStationPayload
 
 app = FastAPI()
-mqtt_client = MQTT_Client()
+mqtt_client = MQTT_Client("rpi5.local", 1883, MQTTPayloadFormat.JSON)
 
 
 @app.get("/weatherstation/updateweatherstation.php")
@@ -18,7 +19,6 @@ async def update_weather_station(request: Request):
     payload = await preprocess_data(data)
 
     mqtt_client.send_data(f"weather_station/{station_id}", payload)
-    # print(json.dumps(processed_payload, indent=2))
 
     # Weather Underground-compatible stations expect 'success\n' in plain text
     return Response(content="success\n", media_type="text/plain", status_code=status.HTTP_200_OK)
