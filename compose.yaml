@@ -1,0 +1,12 @@
+services:
+  wps2mqtt:
+    image: wps2mqtt:latest
+    container_name: "wps2mqtt"
+    pull_policy: never # Don't try Docker Hub for a local-only image
+    env_file:
+      - .env
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
