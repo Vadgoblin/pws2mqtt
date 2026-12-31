@@ -11,6 +11,18 @@ from weather_models import WeatherStationPayload
 app = FastAPI()
 mqtt_client = MQTT_Client(config.mqtt_host, config.mqtt_port, config.mqtt_payload_format)
 
+@app.get("/health", status_code=status.HTTP_200_OK)
+async def health(request: Request, response: Response) -> dict[str, object]:
+    return {"status": "ok"}
+    # mqtt_client = getattr(request.app.state, "mqtt_client", None)
+    # mqtt_connected = bool(getattr(mqtt_client, "is_connected", True))
+    #
+    # print(mqtt_connected)
+    # if mqtt_client is not None and not mqtt_connected:
+    #     response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    #     return {"status": "degraded", "mqtt_connected": False}
+    #
+    # return {"status": "ok", "mqtt_connected": mqtt_connected}
 
 @app.get("/weatherstation/updateweatherstation.php")
 async def update_weather_station(request: Request):
