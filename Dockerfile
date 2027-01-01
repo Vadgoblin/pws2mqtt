@@ -14,5 +14,5 @@ EXPOSE 80
 
 CMD ["python", "main.py"]
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
   CMD python healthcheck.py

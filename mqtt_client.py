@@ -11,6 +11,7 @@ from mqtt_payload_format import MQTTPayloadFormat
 class MQTT_Client:
     def __init__(self, host:str, port: int, payload_format: MQTTPayloadFormat, keepalive:int = 10):
         self._payload_format = payload_format
+        self._is_connected: bool = False
 
         self._mqtt_client = mqtt.Client(CallbackAPIVersion.VERSION2)
         self._mqtt_client.on_connect = self._connect_callback
@@ -19,13 +20,16 @@ class MQTT_Client:
         self._mqtt_client.connect_async(host, port, keepalive)
         self._mqtt_client.loop_start()
 
-    @staticmethod
-    def _connect_callback(client, userdata, flags, reason_code, properties):
+    def _connect_callback(self, client, userdata, flags, reason_code, properties):
+        self._is_connected = True
         print(f"Connected to MQTT broker. Result code: {reason_code}")
 
-    @staticmethod
-    def _disconnect_callback(client, userdata, disconnect_flags, reason_code, properties):
+    def _disconnect_callback(self, client, userdata, disconnect_flags, reason_code, properties):
+        self._is_connected = False
         print("Disconnected from MQTT broker. Result code:", reason_code)
+
+    def is_connected(self):
+        return self._is_connected
 
     def send_data(self, topic_prefix: str, payload: Dict[str, Any]):
         match self._payload_format:
